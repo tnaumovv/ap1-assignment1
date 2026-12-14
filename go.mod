@@ -1,3 +1,3 @@
-module ap1-assignments
+module github.com/tnaumovv/ap1-assignment1
 
-go 1.27.4
+go 1.23

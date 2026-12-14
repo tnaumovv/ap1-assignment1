@@ -102,23 +102,22 @@ func main() {
 	const isbn2 = "123456789X"
 
 	inv := Inventory{}
-	showError(Add(inv, "Almaty", isbn1, 6))
-	showError(Add(inv, "Almaty", isbn2, 2))
+	showError(Add(inv, "Almaty", isbn1, 3))
+	showError(Add(inv, "Astana", isbn1, 3))
 	showError(Add(inv, "Astana", isbn2, 1))
-	showError(Add(inv, "Astana", isbn1, 1))
 	showError(Add(inv, "Shymkent", isbn2, 1))
 	fmt.Println(Report(inv))
 	fmt.Printf("total %s: %d\n", isbn1, Fatal(inv, isbn1))
 
-	showError(Remove(inv, "Almaty", isbn1, 3))
-	showError(Remove(inv, "Shymkent", isbn2, 1))
 	showError(Transfer(inv, "Astana", "Almaty", isbn2, 1))
 	showError(Transfer(inv, "Almaty", "Astana", isbn2, 1))
 	showError(Transfer(inv, "Almaty", "Aktobe", isbn1, 1))
 	showError(Add(inv, "Almaty", isbn1, -1))
-	showError(Add(inv, "Astana", isbn2, 2))
+	showError(Add(inv, "Astana", isbn2, 1))
 	showError(Transfer(inv, "Astana", "Almaty", isbn2, 6))
 	showError(Transfer(inv, "Astana", "Astana", isbn2, 1))
+	showError(Remove(inv, "Almaty", isbn1, 3))
+	showError(Remove(inv, "Shymkent", isbn2, 1))
 
 	fmt.Println("--- after changes ---")
 	fmt.Println(Report(inv))
